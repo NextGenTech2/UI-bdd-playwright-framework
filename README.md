@@ -122,7 +122,3 @@ The project follows a standard Maven and Cucumber project structure:
 ## Contributing
 
 Contributions are welcome! Please follow standard Git practices for branching, committing, and pull requests.
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE.md file for details.
