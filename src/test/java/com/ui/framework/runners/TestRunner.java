@@ -5,8 +5,8 @@ import io.cucumber.testng.CucumberOptions;
 import org.testng.annotations.DataProvider;
 
 @CucumberOptions(
-        features = "src/test/resources/features/forms.feature",
-        //tags = "@TC12",
+        features = "src/test/resources/features/alerts-dialogs.feature",
+        //tags = "@TC09 or  @TC10",
         // tags = "not @TC05"
         // tags = "@TC05 and @TC06"
         glue = {"com.ui.framework.steps", "com.ui.framework.hooks"},
