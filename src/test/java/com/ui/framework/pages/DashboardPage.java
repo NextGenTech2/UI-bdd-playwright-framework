@@ -8,8 +8,6 @@ public class DashboardPage {
 
     private final Page page;
 
-    // Core page locators
-    private final Locator pageHeader;
     private final Locator exportButton;
     private final Locator importButton;
     private final Locator clearDataButton;
@@ -17,8 +15,7 @@ public class DashboardPage {
     public DashboardPage(Page page) {
         this.page = page;
         
-        // Using Playwright's recommended role-based locators for top-level interactive elements
-        this.pageHeader = page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("QA Study Tracker"));
+        page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("QA Study Tracker"));
         this.exportButton = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Export"));
         this.importButton = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Import"));
         this.clearDataButton = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Clear Data"));

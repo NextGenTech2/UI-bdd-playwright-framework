@@ -1,7 +1,5 @@
 package com.ui.framework.steps;
 
-import com.microsoft.playwright.Response;
-import com.ui.framework.config.ConfigManager;
 import com.ui.framework.context.TestContext;
 import com.ui.framework.pages.FormsPage;
 import io.cucumber.java.en.Given;
@@ -13,23 +11,10 @@ public class FormsSteps {
 
     private final TestContext testContext;
     private final FormsPage formsPage;
-    private Response lastNavigationResponse;
 
     public FormsSteps(TestContext testContext) {
         this.testContext = testContext;
         this.formsPage = new FormsPage(testContext.getPage());
-    }
-
-    @Given("the user navigates to the Forms practice page")
-    public void navigateToFormsPage() {
-        String baseUrl = ConfigManager.getBaseUrl();
-        testContext.getPage().navigate(baseUrl + "/practice/forms");
-    }
-
-    @Given("the user navigates to the Forms practice page and captures the response")
-    public void navigateToFormsPageAndCaptureResponse() {
-        String baseUrl = ConfigManager.getBaseUrl();
-        lastNavigationResponse = testContext.getPage().navigate(baseUrl + "/practice/forms");
     }
 
     @When("the user fills all required fields with valid data")
@@ -226,12 +211,6 @@ public class FormsSteps {
     @Then("all form fields should be empty")
     public void verifyAllFieldsEmpty() {
         Assert.assertTrue(formsPage.areAllInputsEmpty(), "Not all fields reset to empty state.");
-    }
-
-    @Then("the forms page should load successfully with HTTP 200 status")
-    public void verifyFormsPageHttp() {
-        Assert.assertNotNull(lastNavigationResponse, "No navigation response was captured.");
-        Assert.assertEquals(lastNavigationResponse.status(), 200, "Page did not load with HTTP 200.");
     }
 
     @Then("the user registration form should be visible in the DOM")

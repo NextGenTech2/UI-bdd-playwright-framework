@@ -3,6 +3,9 @@ package com.ui.framework.config;
 import java.io.InputStream;
 import java.util.Properties;
 
+import org.testng.ITestResult;
+import org.testng.Reporter;
+
 /**
  * Configuration Manager to load environment-specific properties.
  * Defaults to 'qa' environment if -Denv is not provided.
@@ -37,7 +40,16 @@ public class ConfigManager {
     }
 
     public static String getBrowser() {
-        // Check System properties first (for CI/CD pipeline overrides), then fallback to file
+        // 1. Check TestNG XML parameters (for parallel cross-browser execution)
+        ITestResult testResult = Reporter.getCurrentTestResult();
+        if (testResult != null && testResult.getTestContext() != null) {
+            String xmlBrowser = testResult.getTestContext().getCurrentXmlTest().getParameter("browser");
+            if (xmlBrowser != null && !xmlBrowser.isEmpty()) {
+                return xmlBrowser;
+            }
+        }
+
+        // 2. Check System properties first (for CI/CD pipeline overrides), then fallback to file
         return System.getProperty("browser", properties.getProperty("browser", "chromium"));
     }
 
@@ -48,5 +60,17 @@ public class ConfigManager {
 
     public static String getBaseUrl() {
         return properties.getProperty("baseUrl");
+    }
+
+    public static int getViewportWidth() {
+        return Integer.parseInt(System.getProperty("viewportWidth", properties.getProperty("viewportWidth", "1920")));
+    }
+
+    public static int getViewportHeight() {
+        return Integer.parseInt(System.getProperty("viewportHeight", properties.getProperty("viewportHeight", "1080")));
+    }
+
+    public static int getMaxRetryCount() {
+        return Integer.parseInt(System.getProperty("maxRetryCount", properties.getProperty("maxRetryCount", "2")));
     }
 }

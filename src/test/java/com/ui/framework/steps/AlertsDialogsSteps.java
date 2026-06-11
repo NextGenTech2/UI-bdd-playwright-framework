@@ -2,7 +2,6 @@ package com.ui.framework.steps;
 
 import com.microsoft.playwright.Dialog;
 import com.microsoft.playwright.Locator;
-import com.microsoft.playwright.Response;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import com.ui.framework.config.ConfigManager;
 import com.ui.framework.context.TestContext;
@@ -18,11 +17,9 @@ public class AlertsDialogsSteps {
 
     private final TestContext testContext;
     private final AlertsDialogsPage alertsDialogsPage;
-    private Response lastNavigationResponse;
     
     // State tracking for verification
     private boolean alertHandled = false;
-    private boolean consoleErrorOccurred = false;
     private Consumer<Dialog> dialogHandler;
 
     public AlertsDialogsSteps(TestContext testContext) {
@@ -40,22 +37,6 @@ public class AlertsDialogsSteps {
         }
         dialogHandler = handler;
         testContext.getPage().onDialog(dialogHandler);
-    }
-
-    @Given("the user navigates to the Alerts and Dialogs practice page")
-    public void navigateToAlertsDialogsPage() {
-        String baseUrl = ConfigManager.getBaseUrl();
-        testContext.getPage().navigate(baseUrl + "/practice/alerts-dialogs");
-    }
-
-    @Given("the user navigates to the Alerts and Dialogs practice page and captures the response")
-    public void navigateToAlertsDialogsPageAndCaptureResponse() {
-        String baseUrl = ConfigManager.getBaseUrl();
-        
-        // Setup a listener to catch page JS errors
-        testContext.getPage().onPageError(error -> consoleErrorOccurred = true);
-        
-        lastNavigationResponse = testContext.getPage().navigate(baseUrl + "/practice/alerts-dialogs");
     }
 
     @Given("the user configures the browser to accept alerts")
@@ -199,17 +180,6 @@ public class AlertsDialogsSteps {
     public void verifyDialogDismissed() {
         // Reusing the modal validation as both act as dialog overlays in the DOM
         verifyModalDialogDismissed();
-    }
-
-    @Then("the alerts page should load successfully with HTTP 200 status")
-    public void verifyAlertsPageLoadedSuccessfully() {
-        Assert.assertNotNull(lastNavigationResponse, "No navigation response was captured.");
-        Assert.assertEquals(lastNavigationResponse.status(), 200, "Page loaded with a non-200 HTTP status.");
-    }
-
-    @Then("no JS console errors should be present")
-    public void verifyNoJsConsoleErrors() {
-        Assert.assertFalse(consoleErrorOccurred, "JavaScript console/page errors were detected on load.");
     }
 
     @Then("all 6 alert trigger buttons should be visible in the DOM")

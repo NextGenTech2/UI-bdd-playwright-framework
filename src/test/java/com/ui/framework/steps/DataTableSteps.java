@@ -1,6 +1,5 @@
 package com.ui.framework.steps;
 
-import com.ui.framework.config.ConfigManager;
 import com.ui.framework.context.TestContext;
 import com.ui.framework.pages.DataTablePage;
 import io.cucumber.datatable.DataTable;
@@ -22,12 +21,6 @@ public class DataTableSteps {
     public DataTableSteps(TestContext testContext) {
         this.testContext = testContext;
         this.dataTablePage = new DataTablePage(testContext.getPage());
-    }
-
-    @Given("the user navigates to the Data Table practice page")
-    public void navigateToDataTablePage() {
-        String baseUrl = ConfigManager.getBaseUrl();
-        testContext.getPage().navigate(baseUrl + "/practice/data-table");
     }
 
     @Given("the data table finishes loading")

@@ -4,7 +4,6 @@ import com.ui.framework.context.TestContext;
 import com.ui.framework.pages.DashboardPage;
 import com.ui.framework.utils.WaitUtils;
 import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 
 import org.testng.Assert;
 
@@ -36,10 +35,5 @@ public void verifyPercentage(String expectedPercentage) {
 public void verifyTopicCount(String expectedCount) {
     String actualCount = dashboardPage.getTopicStats();
     Assert.assertEquals(actualCount, expectedCount);
-}
-@When("the user refreshes the page")
-public void userRefreshesThePage() {
-    testContext.getPage().reload();
-    WaitUtils.waitForNetworkIdle(testContext.getPage());
 }
 }

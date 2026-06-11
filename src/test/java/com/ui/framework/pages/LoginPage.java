@@ -2,12 +2,12 @@ package com.ui.framework.pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
-import com.microsoft.playwright.options.AriaRole;
 
 /**
  * Page Object for the Login Page.
  * Contains only Locators and Actions. NO Assertions!
  */
+
 public class LoginPage extends BasePage {
 
     // Locators

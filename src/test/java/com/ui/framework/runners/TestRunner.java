@@ -5,8 +5,8 @@ import io.cucumber.testng.CucumberOptions;
 import org.testng.annotations.DataProvider;
 
 @CucumberOptions(
-        features = "src/test/resources/features/alerts-dialogs.feature",
-        //tags = "@TC09 or  @TC10",
+        features = "src/test/resources/features/tabs_windows.feature",
+     tags = "@TC01",
         // tags = "not @TC05"
         // tags = "@TC05 and @TC06"
         glue = {"com.ui.framework.steps", "com.ui.framework.hooks"},
@@ -22,7 +22,7 @@ import org.testng.annotations.DataProvider;
 public class TestRunner extends AbstractTestNGCucumberTests {
 
     @Override
-    @DataProvider(parallel = false)
+    @DataProvider(parallel = true)
     public Object[][] scenarios() {
         return super.scenarios();
     }

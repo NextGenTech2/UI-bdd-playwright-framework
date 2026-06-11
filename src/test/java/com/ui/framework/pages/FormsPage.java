@@ -4,11 +4,7 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.SelectOption;
 
-import java.util.List;
-
 public class FormsPage {
-    private final Page page;
-
     // Form Locators
     private final Locator registrationForm;
     private final Locator firstNameInput;
@@ -48,8 +44,6 @@ public class FormsPage {
     private final Locator submittedName;
 
     public FormsPage(Page page) {
-        this.page = page;
-
         this.registrationForm = page.locator("#userRegistrationForm");
         this.firstNameInput = page.locator("#firstName");
         this.lastNameInput = page.locator("#lastName");

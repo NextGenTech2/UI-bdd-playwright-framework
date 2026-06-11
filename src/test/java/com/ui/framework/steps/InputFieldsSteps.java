@@ -1,6 +1,5 @@
 package com.ui.framework.steps;
 
-import com.ui.framework.config.ConfigManager;
 import com.ui.framework.context.TestContext;
 import com.ui.framework.pages.InputFieldsPage;
 import io.cucumber.java.en.Given;
@@ -17,13 +16,6 @@ public class InputFieldsSteps {
     public InputFieldsSteps(TestContext testContext) {
         this.testContext = testContext;
         this.inputFieldsPage = new InputFieldsPage(testContext.getPage());
-    }
-
-    @Given("the user navigates to the Input Fields practice page")
-    public void navigateToInputFieldsPage() {
-        // Retrieves the baseUrl (e.g. https://www.qaplayground.com) from qa.properties
-        String baseUrl = ConfigManager.getBaseUrl();
-        testContext.getPage().navigate(baseUrl + "/practice/input-fields");
     }
 
     @When("the user enters {string} into the movie input field")
@@ -52,11 +44,6 @@ public class InputFieldsSteps {
     public void theUserAppendsToTheAppendInputField(String textToAppend) {
         this.lastAppendedText = textToAppend;
         inputFieldsPage.appendText(textToAppend);
-    }
-
-    @When("the user presses the Tab key")
-    public void theUserPressesTheTabKey() {
-        inputFieldsPage.pressTabKey();
     }
 
     @Then("the focus should successfully shift to the next element")

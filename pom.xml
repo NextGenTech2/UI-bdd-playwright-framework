@@ -14,7 +14,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         
         <!-- Dependency Versions -->
-        <playwright.version>1.59.0</playwright.version>
+        <playwright.version>1.44.0</playwright.version>
         <cucumber.version>7.16.1</cucumber.version>
         <allure.version>2.27.0</allure.version>
         <testng.version>7.10.1</testng.version>
@@ -105,6 +105,13 @@
             <artifactId>postgresql</artifactId>
             <version>${postgresql.version}</version>
         </dependency>
+
+        <!-- Axe-Core (Accessibility Testing Engine behind Lighthouse) -->
+        <dependency>
+            <groupId>com.deque.html.axe-core</groupId>
+            <artifactId>playwright</artifactId>
+            <version>4.9.0</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -133,6 +140,9 @@
                             <value>4</value> <!-- Number of parallel browsers -->
                         </property>
                     </properties>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                    </suiteXmlFiles>
                     <systemPropertyVariables>
                         <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
                     </systemPropertyVariables>

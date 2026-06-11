@@ -1,7 +1,5 @@
 package com.ui.framework.steps;
 
-import com.microsoft.playwright.Response;
-import com.ui.framework.config.ConfigManager;
 import com.ui.framework.context.TestContext;
 import com.ui.framework.pages.ButtonsPage;
 import io.cucumber.java.en.Given;
@@ -13,24 +11,11 @@ public class ButtonsSteps {
 
     private final TestContext testContext;
     private final ButtonsPage buttonsPage;
-    private Response lastNavigationResponse;
     private String preHoverBackgroundColor;
 
     public ButtonsSteps(TestContext testContext) {
         this.testContext = testContext;
         this.buttonsPage = new ButtonsPage(testContext.getPage());
-    }
-
-    @Given("the user navigates to the Buttons practice page")
-    public void navigateToButtonsPage() {
-        String baseUrl = ConfigManager.getBaseUrl();
-        testContext.getPage().navigate(baseUrl + "/practice/buttons");
-    }
-
-    @Given("the user navigates to the Buttons practice page and captures the response")
-    public void navigateToButtonsPageAndCaptureResponse() {
-        String baseUrl = ConfigManager.getBaseUrl();
-        lastNavigationResponse = testContext.getPage().navigate(baseUrl + "/practice/buttons");
     }
 
     @When("the user clicks the primary button")
@@ -99,11 +84,6 @@ public class ButtonsSteps {
         Assert.assertNull(disabledAttr, "The primary button unexpectedly has a disabled attribute.");
     }
 
-    @When("the browser is resized to mobile viewport {string} by {string}")
-    public void resizeBrowser(String width, String height) {
-        testContext.getPage().setViewportSize(Integer.parseInt(width), Integer.parseInt(height));
-    }
-
     @Then("the primary button should be fully visible")
     public void verifyButtonFullyVisible() {
         Assert.assertTrue(buttonsPage.isPrimaryButtonVisible(), "Button is not fully visible on mobile viewport.");
@@ -117,11 +97,6 @@ public class ButtonsSteps {
     @When("the user tabs to the primary button")
     public void tabToButton() {
         buttonsPage.focusPrimaryButton();
-    }
-
-    @When("the user presses the Enter key")
-    public void pressEnterKey() {
-        testContext.getPage().keyboard().press("Enter");
     }
 
     @Then("the primary button should have a valid text label or aria-label")
@@ -189,12 +164,6 @@ public class ButtonsSteps {
         String padding = buttonsPage.getPrimaryButtonCssProperty("padding");
         Assert.assertNotNull(borderRadius, "Border-radius CSS property is missing.");
         Assert.assertNotNull(padding, "Padding CSS property is missing.");
-    }
-
-    @Then("the page should load successfully with HTTP 200 status")
-    public void verifyPageLoadsWithHTTP200() {
-        Assert.assertNotNull(lastNavigationResponse, "No navigation response was captured.");
-        Assert.assertEquals(lastNavigationResponse.status(), 200, "Page did not load with HTTP 200.");
     }
 
     @Then("all primary buttons should be visible in the DOM")

@@ -19,11 +19,15 @@ This is a robust and scalable UI automation framework built on a modern technolo
 ## Key Features
 
 *   **Behavior-Driven Development (BDD):** Utilizes **Cucumber** to write human-readable test scenarios in Gherkin syntax, fostering collaboration between technical and non-technical team members.
+*   **Data-Driven Testing (DDT):** Effortlessly run scenarios with multiple datasets using Cucumber's `Scenario Outline` and `Examples` tables.
 *   **High-Performance UI Automation:** Employs **Playwright** for fast, reliable, and cross-browser automation. Playwright's auto-waiting capabilities significantly reduce test flakiness.
-*   **Flexible Test Execution:** Integrated with **TestNG** for powerful test management, including parallel test execution, test grouping, and flexible test configurations.
+*   **Cross-Browser Parallel Execution:** Integrated with **TestNG** and configured via `testng.xml` to seamlessly run your test suite simultaneously across Chromium, Firefox, and WebKit.
+*   **Advanced Failure Analysis:** Automatically captures full-page screenshots, **video recordings**, Playwright traces, and **browser console logs** on test failure, attaching them directly to the Allure report.
+*   **Automated Retries:** Utilizes a custom TestNG `IRetryAnalyzer` to automatically retry flaky tests, with a configurable retry count.
 *   **Dependency Injection:** Uses **PicoContainer** to manage and inject dependencies (like `TestContext` and Page Objects) into step definitions, promoting clean and maintainable code.
 *   **Rich & Interactive Reporting:** Generates detailed and visually appealing test reports using **Allure Report**, providing comprehensive insights into test execution, steps, and failures. Standard Cucumber HTML and JSON reports are also available.
 *   **Page Object Model (POM):** Implements the POM design pattern for organizing UI elements and interactions, enhancing code reusability and maintainability.
+*   **Accessibility Testing:** Natively integrated with **Axe-Core** to perform WCAG compliance audits directly within your Playwright tests.
 *   **Configurable Environment:** Supports easy configuration of base URLs and other environment-specific settings via `ConfigManager`.
 *   **Robust Assertions:** Leverages **TestNG Assertions** for verifying test outcomes, with **AssertJ** available for more fluent and readable assertions.
 *   **Utility Functions:** Includes common utility methods for waiting (e.g., `WaitUtils.waitForNetworkIdle()`) and other common automation tasks.
@@ -33,8 +37,9 @@ This is a robust and scalable UI automation framework built on a modern technolo
 
 *   **Improved Collaboration:** BDD feature files serve as living documentation, easily understood by all stakeholders.
 *   **Reduced Flakiness:** Playwright's modern architecture and auto-waiting mechanisms lead to more stable and reliable tests.
-*   **Faster Feedback:** Parallel execution significantly reduces overall test suite execution time.
+*   **Faster Feedback:** Thread-level browser caching combined with parallel execution drastically reduces overall test suite execution time.
 *   **High Maintainability:** Well-structured code with POM and DI makes tests easy to update and extend.
+*   **DRY (Don't Repeat Yourself):** A robust set of parameterized generic `CommonSteps` minimizes the need for custom Java code when writing new tests.
 *   **Comprehensive Insights:** Allure reports provide deep analytics, including test history, defects, and execution trends.
 *   **Scalability:** Designed to efficiently handle a growing number of test cases and complex scenarios.
 *   **Cross-Browser Compatibility:** Playwright supports testing across Chromium, Firefox, and WebKit (Safari) with a single API.

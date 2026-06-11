@@ -1,6 +1,5 @@
 package com.ui.framework.steps;
 
-import com.ui.framework.config.ConfigManager;
 import com.ui.framework.context.TestContext;
 import com.ui.framework.pages.LoginPage;
 import com.ui.framework.data.JsonDataReader;
@@ -9,8 +8,6 @@ import java.util.List;
 import java.util.Map;
 import io.cucumber.datatable.DataTable;
 
-import com.microsoft.playwright.options.LoadState;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import com.ui.framework.assertions.WebAssertions;
@@ -30,15 +27,6 @@ public class LoginSteps {
         this.loginPage = new LoginPage(testContext.getPage());
     }
 
-    @Given("the user is on the login page")
-    public void navigateToLoginPage() {
-        String baseUrl = ConfigManager.getBaseUrl();
-        System.out.println("DEBUG: Navigating to URL -> " + baseUrl + "/login");
-        testContext.getPage().navigate(baseUrl + "/login");
-        
-        // Ensure the DOM has finished loading before we attempt to interact with it
-        testContext.getPage().waitForLoadState(LoadState.DOMCONTENTLOADED);
-    }
 
     @When("the user logs in with {string} credentials from external data")
     public void userLogsInWithCredentialsFromExternalData(String targetUsername) {
